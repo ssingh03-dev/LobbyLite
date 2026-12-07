@@ -19,6 +19,13 @@
 - Matchmaking based on skill level, or even segregated FIFO queues for different ranks
 - Dynamic / Auto Scaling to match clients' demand for each instance
 
+**Edge Cases**
+*(Extreme cases that push the boundries of the MVP scope; scenerio and expected outcomes)*
+- Scenerio: A Player disconnects mid-match.
+	- Expected: The player next in queue joins within a set period defined by the client, and depending on type of game, no new player joins in.
+- Scenerio: Single Node reaches max capacity.
+	- Expected: New players are put on a waiting list, which frees up once a game is finished. Players in that game go to the back of the waiting list. Use ticket + event listener pattern so a fixed amount of space is used no matter number of people on waitlist.
+
 **Tech & Constraints**
 *(My tech & skills and any limits to it)*
 - Languages: Java, Python, and C/C++ at an intermediate to high level; JS at an advanced beginner level and HTML/CSS at a working proficiency
