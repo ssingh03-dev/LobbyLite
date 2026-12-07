@@ -21,10 +21,12 @@
 
 **Edge Cases**
 *(Extreme cases that push the boundries of the MVP scope; scenerio and expected outcomes)*
-- Scenerio: A Player disconnects mid-match.
-	- Expected: The player next in queue joins within a set period defined by the client, and depending on type of game, no new player joins in.
+- Scenerio: A player disconnects mid-match.
+	- Expected: The player next in queue joins within a set period defined by the client, and depending on type of game, no new player joins in. If match was dropped, the player rejoins the queue. If player was disconnected due to quiting game or user side system failure, player is fully removed from the queue and system.
 - Scenerio: Single Node reaches max capacity.
-	- Expected: New players are put on a waiting list, which frees up once a game is finished. Players in that game go to the back of the waiting list. Use ticket + event listener pattern so a fixed amount of space is used no matter number of people on waitlist.
+	- Expected: New players are put on a waiting list, which frees up once a game is finished. Players in that game go to the back of the waiting list. Use ticket + event listener pattern so a fixed amount of space is used no matter number of people on waitlist. A broadcast queue where clients are issued tickets and server boradcasts events for which ticket is next, clients listen in. If a client listens and a broadcast plays thier ticket, they can confirm and be added in the FIFO queue. If no client responds within a set period, broadcast goes to next ticket. If client relistens back they should find thier ticket is outdated and needs a new ticket issued. A fixed space should be made for this, hence FIFO queue will be a bit smaller then expected. Websocket not open so expose a lightweight endpoint that ticket holders can poll and if thier number is broadcasted, they connect to server to confirm.
+- Scenerio: Single node cannot hold at least the number of players needed in a match.
+	- Expected: This should be pretested and gives an exception error, as in when run it tests if node can hold the secified number of players. This is due to players being in single node while in match, just not in the FIFO queue. Called fail-fast configuration validation, put into pydantic settings.
 
 **Tech & Constraints**
 *(My tech & skills and any limits to it)*
